@@ -1,0 +1,13 @@
+LAB 07 - CLIENT-CENTRIC CONSISTENCY SESSION PROXY
+
+Yeu cau: Python 3.9 tro len. Khong can cai thu vien ngoai.
+Windows:  mo thu muc Lab07, nhap dup run.bat.
+
+Demo tu dong:
+1. Client ghi W1 vao S1; doc o S2 bi tre. Proxy lay write set W1.
+2. S2 duoc cap nhat W2; client doc R2 va sau do R3 o S3 bi tre.
+3. Client ghi W3 vao S3 va doc o S1 bi tre; proxy cap nhat truoc khi tra loi.
+
+Y nghia: 3 replica la 3 doi tuong doc lap trong bo nho; do tre mang
+mo phong bang time.sleep, khong tao TCP server. Ban nay dung de
+minh hoa Monotonic Reads, Read-Your-Writes va session vector.

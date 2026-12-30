@@ -1,0 +1,71 @@
+================================================================
+LAB 07 - CLIENT-CENTRIC SESSION PROXY (SIMULATOR)
+================================================================
+Ban dau: S1, S2, S3 = [0, 0, 0], ten = 'Chua cap nhat'
+
+--- PHAN A: READ-YOUR-WRITES ---
+[CLIENT] W1: ghi 'Alice' vao S1
+[PROXY] S1 da du phien ban [0, 0, 0], cho phep xu ly.
+[S1] W1 ACK | Clock = [1, 0, 0] | Name = 'Alice'
+[CLIENT] V_write = [1, 0, 0]
+[SYSTEM] Sao chep nen bi tri hoan, cac replica khac chua cap nhat.
+
+[CLIENT] R1 tai S2 | Clock = [0, 0, 0]
+[PROXY] Check V_read=[0, 0, 0], V_write=[1, 0, 0]
+[PROXY] STALE! S2 = [0, 0, 0] < required [1, 0, 0]
+[PROXY] Tam dung yeu cau va lay write set thieu tu cac replica khac...
+[S2] Apply W1 tu S1 -> [1, 0, 0]
+[PROXY] S2 da theo kip session: [1, 0, 0]
+[S2] R1 -> 'Alice'
+[CLIENT] V_read = [1, 0, 0]
+
+=> Read-Your-Writes: R1 doc duoc 'Alice' sau khi proxy lay W1.
+
+--- PHAN B: MONOTONIC READS ---
+[SYSTEM] Mot nguoi dung khac cap nhat tai S2 sau W1.
+[S2] W2 ACK | Clock = [1, 1, 0] | Name = 'Alice Nguyen'
+[SYSTEM] Sao chep W2 den S1/S3 dang bi tri hoan.
+
+[CLIENT] R2 tai S2 | Clock = [1, 1, 0]
+[PROXY] Check V_read=[1, 0, 0], V_write=[1, 0, 0]
+[PROXY] S2 da du phien ban [1, 1, 0], cho phep xu ly.
+[S2] R2 -> 'Alice Nguyen'
+[CLIENT] V_read = [1, 1, 0]
+
+[CLIENT] R3 tai S3 | Clock = [0, 0, 0]
+[PROXY] Check V_read=[1, 1, 0], V_write=[1, 0, 0]
+[PROXY] STALE! S3 = [0, 0, 0] < required [1, 1, 0]
+[PROXY] Tam dung yeu cau va lay write set thieu tu cac replica khac...
+[S3] Apply W1 tu S1 -> [1, 0, 0]
+[S3] Apply W2 tu S2 -> [1, 1, 0]
+[PROXY] S3 da theo kip session: [1, 1, 0]
+[S3] R3 -> 'Alice Nguyen'
+[CLIENT] V_read = [1, 1, 0]
+
+=> Monotonic Reads: R3 khong quay ve phien ban cu hon R2.
+
+--- PHAN C: CHUYEN REPLICA SAU KHI GHI ---
+[CLIENT] W3: ghi 'Alice Tran' vao S3
+[PROXY] S3 da du phien ban [1, 1, 0], cho phep xu ly.
+[S3] W3 ACK | Clock = [1, 1, 1] | Name = 'Alice Tran'
+[CLIENT] V_write = [1, 1, 1]
+[SYSTEM] Sao chep nen bi tri hoan, cac replica khac chua cap nhat.
+
+[CLIENT] R4 tai S1 | Clock = [1, 0, 0]
+[PROXY] Check V_read=[1, 1, 0], V_write=[1, 1, 1]
+[PROXY] STALE! S1 = [1, 0, 0] < required [1, 1, 1]
+[PROXY] Tam dung yeu cau va lay write set thieu tu cac replica khac...
+[S1] Apply W2 tu S2 -> [1, 1, 0]
+[S1] Apply W3 tu S3 -> [1, 1, 1]
+[PROXY] S1 da theo kip session: [1, 1, 1]
+[S1] R4 -> 'Alice Tran'
+[CLIENT] V_read = [1, 1, 1]
+
+=> Read-Your-Writes tiep tuc duoc giu khi doi tu S3 sang S1.
+
+--- TRANG THAI CUOI CUNG ---
+S1: Clock=[1, 1, 1] | Name='Alice Tran'
+S2: Clock=[1, 1, 0] | Name='Alice Nguyen'
+S3: Clock=[1, 1, 1] | Name='Alice Tran'
+Session: V_read=[1, 1, 1] | V_write=[1, 1, 1]
+KET THUC DEMO - 2 BAO DAM SESSION DA DUOC MINH HOA
