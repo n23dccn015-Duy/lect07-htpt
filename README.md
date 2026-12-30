@@ -10,26 +10,7 @@ Học viện Công nghệ Bưu chính Viễn thông - Phân viện Thành phố 
 
 Đặt proxy giữa client và ba bản sao S1, S2, S3. Theo dõi V_read và V_write, mô phỏng độ trễ sao chép và bảo đảm Monotonic Reads cùng Read-Your-Writes. Khi bản sao đích chưa theo kịp, proxy phải chờ và lấy các bản ghi còn thiếu trước khi trả dữ liệu.
 
-[Mã nguồn](Lab07/code/) · [Nhật ký chạy](Lab07/console_trace.txt) · [Bài tập và lời giải](B%C3%A0i%20T%E1%BA%ADp.docx) · [Báo cáo thiết kế](B%C3%A1o%20C%C3%A1o.docx)
-
-<details>
-<summary>Đề bài gốc và tiêu chí chấm · Nhóm 1, dòng 9 trong bảng giao bài</summary>
-
-**Client-Centric Session Proxy Simulator**<br>
-Python, Java, or Go
-
-Client proxy between client apps and 3 replicated stores (S1, S2, S3) tracking session vectors (V_read, V_write).
-
-Proxy & replica simulator code, stale-replica recovery trace, design report.
-
-- Session Vector Tracking & Validation Logic (40%): Correct tracking and comparison of client V_read and V_write vectors.
-- Monotonic Reads & Read-Your-Writes Enforcement (30%): Proxy enforces both session guarantees across replica switches.
-- Stale Replica Write-Set Fetching & Recovery (20%): Proxy stalls and fetches missing write sets when routed to stale replica.
-- Code Documentation & Design Report (10%): Clean code comments and clear explanation of session guarantee behavior.
-
-</details>
-
-Nội dung thực hành theo tài liệu Lecture 07, trang 42–43 của tệp PDF.
+[Mã nguồn](Lab07/code/) · [Nhật ký chạy](Lab07/console_trace.txt) · [Bài tập và lời giải](B%C3%A0i%20T%E1%BA%ADp.pdf) · [Báo cáo thiết kế](B%C3%A1o%20C%C3%A1o.pdf)
 
 ## Cài đặt và chạy
 
